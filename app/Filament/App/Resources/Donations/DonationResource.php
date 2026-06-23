@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Filament\App\Resources\Donations;
+
+use App\Filament\App\Resources\Donations\Pages\CreateDonation;
+use App\Filament\App\Resources\Donations\Pages\EditDonation;
+use App\Filament\App\Resources\Donations\Pages\ListDonations;
+use App\Filament\App\Resources\Donations\Schemas\DonationForm;
+use App\Filament\App\Resources\Donations\Tables\DonationsTable;
+use App\Models\Donation;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+
+class DonationResource extends Resource
+{
+    use \App\Filament\Concerns\HasModulePermission;
+
+    protected static ?string $model = Donation::class;
+
+    protected static ?string $modulePermission = 'manage donations';
+
+    protected static string | \UnitEnum | null $navigationGroup = 'Fundraising';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    public static function form(Schema $schema): Schema
+    {
+        return DonationForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return DonationsTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListDonations::route('/'),
+            'create' => CreateDonation::route('/create'),
+            'edit' => EditDonation::route('/{record}/edit'),
+        ];
+    }
+}

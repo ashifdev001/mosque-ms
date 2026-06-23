@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/**
+ * A tenant. Identified by its subdomain. Not itself tenant-scoped — it is the
+ * tenant root, managed from the platform admin panel.
+ */
+class Mosque extends Model
+{
+    protected $guarded = ['id'];
+
+    protected $casts = [
+        'settings' => 'array',
+        'is_active' => 'boolean',
+    ];
+
+    public function plan(): BelongsTo
+    {
+        return $this->belongsTo(Plan::class);
+    }
+
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
+}
